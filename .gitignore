@@ -1,0 +1,7 @@
+.idea/
+vendor/
+.env
+/storage/*.sqlite
+/storage/*.sqlite-*
+*.log
+
