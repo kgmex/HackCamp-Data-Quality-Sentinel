@@ -754,3 +754,7 @@ td a {
     color: #7b879a;
     font-size: 14px;
 }
+
+.tips-panel {
+    align-self: start;
+}

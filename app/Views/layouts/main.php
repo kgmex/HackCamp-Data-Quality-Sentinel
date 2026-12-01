@@ -27,9 +27,14 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
                 <a href="/datasets/upload" class="<?= $currentPath === '/datasets/upload' ? 'active' : '' ?>">Upload CSV</a>
             </nav>
             <div class="nav-actions">
-                <a class="btn btn-primary btn-sm upload-link" href="/datasets/upload">+ Upload CSV</a>
                 <span class="user-name"><?= e($currentUser['username']) ?></span>
-                <form method="post" action="/logout"><button class="btn btn-ghost btn-sm" type="submit">Log out</button></form>
+
+                <form method="post" action="/logout">
+                    <button class="btn btn-ghost btn-sm" type="submit">
+                        Log out
+                    </button>
+                </form>
+
             </div>
         <?php else: ?>
             <nav class="nav-actions" aria-label="Account navigation">
@@ -44,6 +49,9 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     <?= $content ?>
 </main>
 
-<footer class="site-footer"><span>HackCamp 2026</span><span>Data Quality Sentinel · First milestone</span></footer>
+<footer class="site-footer">
+    <span>Data Quality Sentinel</span>
+</footer>
+
 </body>
 </html>
