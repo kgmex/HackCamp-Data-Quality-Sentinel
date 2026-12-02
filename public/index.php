@@ -4,6 +4,7 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DatasetController;
+use App\Controllers\ValidationController;
 use App\Core\Auth;
 use App\Core\Router;
 
@@ -34,6 +35,13 @@ $router->post('/datasets/upload', [DatasetController::class, 'upload']);
 
 // Dataset profile
 $router->get('/datasets/{id}', [DatasetController::class, 'show']);
+
+// Validation rules and reports
+$router->get('/datasets/{id}/rules', [ValidationController::class, 'legacyRules']);
+$router->post('/datasets/{id}/rules', [ValidationController::class, 'add']);
+$router->post('/datasets/{id}/rules/{ruleId}/delete', [ValidationController::class, 'remove']);
+$router->post('/datasets/{id}/validate', [ValidationController::class, 'run']);
+$router->get('/datasets/{id}/reports/{runId}', [ValidationController::class, 'report']);
 
 // Dispatch request
 $router->dispatch(

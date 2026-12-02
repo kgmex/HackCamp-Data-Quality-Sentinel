@@ -3,6 +3,9 @@
 /** @var array $columns */
 /** @var array $preview */
 
+/** @var array|null $run */
+
+
 $missingCells = array_sum(
     array_map(
         static fn (array $column): int => (int) $column['null_count'],
@@ -13,7 +16,7 @@ $missingCells = array_sum(
 
 <div class="page-heading">
     <div>
-        <div class="eyebrow">DATASET PROFILE</div>
+        <div class="eyebrow">DATASET</div>
 
         <h1><?= e($dataset['name']) ?></h1>
 
@@ -22,9 +25,9 @@ $missingCells = array_sum(
         </p>
     </div>
 
-    <a href="/datasets/upload" class="btn btn-primary">
-        + Upload another CSV
-    </a>
+    <div class="validation-actions">
+        <a href="/dashboard" class="btn">Back to dashboard</a>
+    </div>
 </div>
 
 <div class="metric-grid">
@@ -44,12 +47,20 @@ $missingCells = array_sum(
     </article>
 </div>
 
-<section class="panel">
+<nav class="dataset-section-nav" aria-label="Dataset sections">
+    <a href="#results">Detected issues</a>
+    <a href="#profile">Column profile</a>
+    <a href="#preview">Data preview</a>
+</nav>
+
+<?php require __DIR__ . '/automatic-report.php'; ?>
+
+<section class="panel section-gap workspace-section" id="profile" aria-labelledby="profile-heading">
     <div class="panel-heading">
-        <h2>Column profile</h2>
+        <h2 id="profile-heading">Column profile</h2>
     </div>
 
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Dataset table">
         <table>
             <thead>
             <tr>
@@ -86,12 +97,12 @@ $missingCells = array_sum(
     </div>
 </section>
 
-<section class="panel section-gap">
+<section class="panel section-gap workspace-section" id="preview" aria-labelledby="preview-heading">
     <div class="panel-heading">
-        <h2>Data preview</h2>
+        <h2 id="preview-heading">Data preview</h2>
     </div>
 
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Dataset table">
         <table>
             <thead>
             <tr>
