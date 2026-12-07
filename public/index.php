@@ -4,6 +4,7 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DatasetController;
+use App\Controllers\ComparisonController;
 use App\Controllers\ValidationController;
 use App\Core\Auth;
 use App\Core\Router;
@@ -32,6 +33,9 @@ $router->get('/dashboard', [DashboardController::class, 'index']);
 // CSV upload
 $router->get('/datasets/upload', [DatasetController::class, 'uploadForm']);
 $router->post('/datasets/upload', [DatasetController::class, 'upload']);
+
+// Compare two uploaded versions (before the dynamic dataset route)
+$router->get('/datasets/compare', [ComparisonController::class, 'compare']);
 
 // Dataset profile
 $router->get('/datasets/{id}', [DatasetController::class, 'show']);
