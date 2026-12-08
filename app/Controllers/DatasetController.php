@@ -5,6 +5,8 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Controller;
+use App\Core\Security;
+use App\Services\CsvUploadException;
 use App\Services\CsvImportService;
 use App\Services\AutomaticValidationService;
 use App\Models\Dataset;
@@ -27,18 +29,20 @@ final class DatasetController extends Controller
     {
         $user = Auth::requireLogin();
 
-        $name = trim((string) ($_POST['name'] ?? ''));
+        $name = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
 
         try {
             $datasetId = (new CsvImportService())->import(
-                $_FILES['csv'] ?? [],
+                is_array($_FILES['csv'] ?? null) ? $_FILES['csv'] : [],
                 $name,
                 (int) $user['id']
             );
 
+            Security::audit('csv_uploaded');
             redirect('/datasets/' . $datasetId);
 
-        } catch (RuntimeException $exception) {
+        } catch (CsvUploadException $exception) {
+            Security::audit('csv_rejected');
             $this->render('datasets/upload', [
                 'pageTitle' => 'Upload CSV',
                 'error' => $exception->getMessage(),
@@ -52,6 +56,7 @@ final class DatasetController extends Controller
         $userId = (int) Auth::requireLogin()['id'];
         $dataset = ctype_digit($id) ? Dataset::findForUser((int) $id, $userId) : null;
         if (!$dataset) {
+            Security::audit('dataset_access_denied');
             http_response_code(404);
             echo '<h1>Dataset not found</h1><p><a href="/dashboard">Back to dashboard</a></p>';
             return;
@@ -99,6 +104,7 @@ final class DatasetController extends Controller
             $rejected = Validation::rejected((int) $run['id'], $page, 25);
             $history = Validation::automaticHistory($datasetId);
         } catch (Throwable $exception) {
+            Security::reportException($exception);
             $scanError = 'The automatic scan could not be completed. Refresh the page to try again.';
             $run = null;
         }

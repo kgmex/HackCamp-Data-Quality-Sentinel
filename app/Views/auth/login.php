@@ -8,6 +8,7 @@
     <?php endif; ?>
 
     <form method="post" action="/login" class="form-stack">
+        <input type="hidden" name="csrf" value="<?= e(\App\Core\Security::csrfToken()) ?>">
         <label for="username">Username</label>
         <input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" required>
 

@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Controller;
+use App\Core\Security;
 use App\Models\Dataset;
 use App\Models\Validation;
 use App\Services\ValidationService;
@@ -17,25 +18,12 @@ final class ValidationController extends Controller
     {
         $dataset = ctype_digit($id) ? Dataset::findForUser((int) $id, $userId) : null;
         if (!$dataset) {
+            Security::audit('dataset_access_denied');
             http_response_code(404);
             echo '<h1>Dataset not found</h1><p><a href="/dashboard">Back to dashboard</a></p>';
             exit;
         }
         return $dataset;
-    }
-
-    private function csrf(): string
-    {
-        return $_SESSION['validation_csrf'] ??= bin2hex(random_bytes(32));
-    }
-
-    private function verifyCsrf(): void
-    {
-        $token = $_POST['csrf'] ?? null;
-        if (!is_string($token) || !hash_equals($this->csrf(), $token)) {
-            http_response_code(403);
-            exit('The request could not be verified. Return to the dataset and try again.');
-        }
     }
 
     private function column(array $columns, int $position): ?array
@@ -103,7 +91,7 @@ final class ValidationController extends Controller
             'pageTitle' => $dataset['name'], 'dataset' => $dataset,
             'columns' => $columns, 'preview' => Dataset::preview($datasetId),
             'rules' => $rules, 'runs' => $runs, 'references' => $references,
-            'csrf' => $this->csrf(), 'notice' => $notice,
+            'csrf' => Security::csrfToken(), 'notice' => $notice,
             'run' => $run, 'stale' => $run !== null && $ruleIds !== $runRuleIds,
             'rejected' => $run ? Validation::rejected((int) $run['id'], $page, 25) : [],
             'page' => $page, 'pages' => $pages,
@@ -119,7 +107,6 @@ final class ValidationController extends Controller
     {
         $userId = (int) Auth::requireLogin()['id'];
         $dataset = $this->dataset($id, $userId);
-        $this->verifyCsrf();
         $datasetId = (int) $dataset['id'];
         try {
             $type = $_POST['type'] ?? '';
@@ -187,7 +174,6 @@ final class ValidationController extends Controller
     {
         $userId = (int) Auth::requireLogin()['id'];
         $dataset = $this->dataset($id, $userId);
-        $this->verifyCsrf();
         if (ctype_digit($ruleId)) {
             Validation::removeRule((int) $dataset['id'], (int) $ruleId);
         }
@@ -199,7 +185,6 @@ final class ValidationController extends Controller
     {
         $userId = (int) Auth::requireLogin()['id'];
         $dataset = $this->dataset($id, $userId);
-        $this->verifyCsrf();
         $datasetId = (int) $dataset['id'];
         try {
             $rules = Validation::rules($datasetId);
@@ -215,6 +200,7 @@ final class ValidationController extends Controller
             $this->flash($datasetId, $exception->getMessage(), true);
             redirect($this->workspaceUrl($datasetId));
         } catch (Throwable $exception) {
+            Security::reportException($exception);
             $this->flash($datasetId, 'Validation could not be completed. Please try again.', true);
             redirect($this->workspaceUrl($datasetId));
         }
@@ -226,6 +212,7 @@ final class ValidationController extends Controller
         $dataset = $this->dataset($id, $userId);
         $run = ctype_digit($runId) ? Validation::findRun((int) $dataset['id'], (int) $runId) : null;
         if (!$run) {
+            Security::audit('report_access_denied');
             http_response_code(404);
             echo '<h1>Report not found</h1>';
             return;

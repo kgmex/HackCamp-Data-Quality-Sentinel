@@ -14,31 +14,9 @@ final class CsvImportService
         string $name,
         int $userId
     ): int {
-        if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-            throw new RuntimeException(
-                'Please select a CSV file to upload.'
-            );
-        }
-
-        $filename = basename((string) ($file['name'] ?? ''));
-
-        if (strtolower(pathinfo($filename, PATHINFO_EXTENSION)) !== 'csv') {
-            throw new RuntimeException(
-                'The selected file must be a CSV.'
-            );
-        }
-
-        if (
-            ($file['size'] ?? 0) <= 0 ||
-            $file['size'] > 10 * 1024 * 1024
-        ) {
-            throw new RuntimeException(
-                'CSV files must be between 1 byte and 10 MB.'
-            );
-        }
-
-        $handle = fopen((string) $file['tmp_name'], 'rb');
-
+        $path = CsvUploadGuard::validate($file);
+        $filename = basename(str_replace('\\', '/', $file['name']));
+        $handle = fopen($path, 'rb');
         if ($handle === false) {
             throw new RuntimeException('Could not open CSV file.');
         }
@@ -50,7 +28,7 @@ final class CsvImportService
             $headers = fgetcsv($handle, 0, ',', '"', '');
 
             if ($headers === false || $headers === [null]) {
-                throw new RuntimeException(
+                throw new CsvUploadException(
                     'The CSV must contain column headers.'
                 );
             }
@@ -71,7 +49,7 @@ final class CsvImportService
                 count($headers) > 100 ||
                 in_array('', $headers, true)
             ) {
-                throw new RuntimeException(
+                throw new CsvUploadException(
                     'The CSV must have 1–100 named columns.'
                 );
             }
@@ -80,7 +58,7 @@ final class CsvImportService
                 count(array_unique(array_map('strtolower', $headers)))
                 !== count($headers)
             ) {
-                throw new RuntimeException(
+                throw new CsvUploadException(
                     'CSV column names must be unique.'
                 );
             }
@@ -91,7 +69,7 @@ final class CsvImportService
                 : pathinfo($filename, PATHINFO_FILENAME);
 
             if (strlen($datasetName) > 120) {
-                throw new RuntimeException(
+                throw new CsvUploadException(
                     'Dataset names must be 120 characters or fewer.'
                 );
             }
@@ -163,13 +141,14 @@ final class CsvImportService
                 }
 
                 if (count($values) !== count($headers)) {
-                    throw new RuntimeException(
+                    throw new CsvUploadException(
                         'Incorrect number of fields on row ' .
                         ($rowCount + 1)
                     );
                 }
 
                 $rowCount++;
+                CsvUploadGuard::checkRowCount($rowCount);
 
                 // Store the row as JSON.
                 $insertRow->execute([
@@ -239,7 +218,7 @@ final class CsvImportService
             }
 
             if ($rowCount === 0) {
-                throw new RuntimeException(
+                throw new CsvUploadException(
                     'The CSV must contain at least one data row.'
                 );
             }
@@ -294,18 +273,7 @@ final class CsvImportService
                 $pdo->rollBack();
             }
 
-            if (
-                $exception instanceof RuntimeException &&
-                !$exception instanceof \PDOException
-            ) {
-                throw $exception;
-            }
-
-            throw new RuntimeException(
-                'Could not import this CSV file.',
-                0,
-                $exception
-            );
+            throw $exception;
 
         } finally {
             fclose($handle);

@@ -25,6 +25,15 @@ final class Router
 
     public function dispatch(string $method, string $uri): void
     {
+        if ($method === 'POST') {
+            $limit = ini_parse_quantity((string) ini_get('post_max_size'));
+            if ($limit > 0 && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $limit) {
+                Security::audit('request_too_large');
+                Security::errorPage(413, 'Upload too large', 'Select a smaller file and try again.');
+                return;
+            }
+            Security::requireCsrf();
+        }
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
 
         foreach ($this->routes as $route) {
