@@ -758,6 +758,387 @@ td a {
 .tips-panel {
     align-self: start;
 }
+
+/* Sentinel - Login Design */
+
+body:has(.signature-login) {
+    background: #080b13;
+    color: #f1f5f9;
+}
+
+body:has(.signature-login) .site-header {
+    background: #080b13;
+    border-bottom: 1px solid #202536;
+}
+
+body:has(.signature-login) .nav-shell {
+    max-width: none;
+    padding: 0 40px;
+}
+
+body:has(.signature-login) .brand {
+    color: #f1f5f9;
+}
+
+body:has(.signature-login) .brand strong {
+    color: #a78bfa;
+}
+
+body:has(.signature-login) .brand-icon {
+    background: #7c3aed;
+    letter-spacing: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body:has(.signature-login) .btn-ghost {
+    color: #cbd5e1;
+}
+
+body:has(.signature-login) .btn-ghost:hover {
+    background: #111827;
+}
+
+body:has(.signature-login) .btn-primary {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: white;
+}
+
+body:has(.signature-login) .btn-primary:hover {
+    background: #6d28d9;
+    border-color: #6d28d9;
+}
+
+body:has(.signature-login) .page-shell {
+    max-width: none;
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+body:has(.signature-login) .site-footer {
+    background: #080b13;
+    border-color: #202536;
+    color: #94a3b8;
+    padding: 18px 40px;
+}
+
+/* Login layout */
+
+.signature-login {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 130px);
+}
+
+.signature-auth {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 40px;
+}
+
+.signature-auth-content {
+    width: 100%;
+    max-width: 390px;
+}
+
+/* CSV logo */
+
+.signature-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.signature-logo svg {
+    width: 65px;
+    height: 78px;
+}
+
+/* Login typography */
+
+.signature-auth h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    margin: 0 0 12px;
+    color: #f8fafc;
+    text-align: center;
+}
+
+.signature-subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0 0 35px;
+    text-align: center;
+}
+
+/* Form fields */
+
+.signature-auth .form-stack label {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.signature-auth .form-stack input {
+    background: #111827;
+    border: 1px solid #293247;
+    color: #f8fafc;
+    height: 52px;
+    border-radius: 10px;
+}
+
+.signature-auth .form-stack input::placeholder {
+    color: #8491a6;
+}
+
+.signature-auth .form-stack input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #8b5cf625;
+}
+
+.signature-auth .btn-primary {
+    height: 52px;
+    border-radius: 10px;
+    font-size: 15px;
+    box-shadow: 0 5px 25px #7c3aed30;
+}
+
+.signature-auth .auth-switch {
+    color: #94a3b8;
+    margin-top: 25px;
+}
+
+.signature-auth .auth-switch a {
+    color: #c4b5fd;
+}
+
+.signature-security {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    .signature-auth {
+        padding: 55px 25px;
+    }
+
+    body:has(.signature-login) .nav-shell {
+        padding: 15px;
+    }
+
+    body:has(.signature-login) .site-footer {
+        padding: 18px 20px;
+    }
+}
+
+
+/* Sentinel - Shared Application Theme */
+
+:root {
+    color-scheme: dark;
+    color: #f1f5f9;
+    background: #080b13;
+}
+
+body {
+    background: #080b13;
+    color: #f1f5f9;
+}
+
+.site-header,
+.site-footer {
+    background: #080b13;
+    border-color: #202536;
+}
+
+.brand,
+.user-name {
+    color: #f1f5f9;
+}
+
+.brand strong,
+a,
+.eyebrow {
+    color: #a78bfa;
+}
+
+.brand-icon {
+    background: #7c3aed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    letter-spacing: 0;
+}
+
+.nav-links a {
+    color: #94a3b8;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #c4b5fd;
+}
+
+.nav-links a.active:after {
+    background: #8b5cf6;
+}
+
+.btn {
+    background: #111827;
+    border-color: #293247;
+    color: #e2e8f0;
+}
+
+.btn:hover {
+    background: #1e293b;
+    border-color: #8b5cf6;
+}
+
+.btn-primary {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #6d28d9;
+    border-color: #6d28d9;
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Dashboard and dataset panels */
+
+.metric-card,
+.panel,
+.auth-card {
+    background: #111827;
+    border-color: #293247;
+    box-shadow: none;
+}
+
+.metric-card strong,
+.strong,
+td.strong,
+.steps strong {
+    color: #f1f5f9;
+}
+
+.muted,
+.metric-card > span,
+.metric-card small,
+.empty-state p,
+.table-placeholder,
+.hint,
+.optional,
+.steps span,
+.breadcrumb,
+.site-footer {
+    color: #94a3b8;
+}
+
+.panel-heading {
+    border-color: #293247;
+}
+
+/* Dataset tables */
+
+th {
+    background: #0d1320;
+    color: #a78bfa;
+    border-color: #293247;
+}
+
+td {
+    color: #cbd5e1;
+    border-color: #202536;
+}
+
+tbody tr:hover td {
+    background: #1a2235;
+}
+
+.pill,
+.type-pill {
+    background: #8b5cf620;
+    color: #c4b5fd;
+}
+
+.missing-count,
+.null-label {
+    color: #fbbf24;
+}
+
+.null-label {
+    background: #f59e0b20;
+}
+
+/* Forms and CSV upload */
+
+.form-stack label {
+    color: #cbd5e1;
+}
+
+.form-stack input:not([type=file]) {
+    background: #111827;
+    border-color: #293247;
+    color: #f8fafc;
+}
+
+.form-stack input::placeholder {
+    color: #8491a6;
+}
+
+.form-stack input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #8b5cf625;
+}
+
+.file-zone {
+    background: #0d1320;
+    border-color: #8b5cf680;
+}
+
+.file-zone p,
+.file-zone input {
+    color: #94a3b8;
+}
+
+.file-zone-icon,
+.empty-icon {
+    background: #8b5cf620;
+    border-color: #8b5cf640;
+    color: #c4b5fd;
+}
+
+.steps li {
+    color: #a78bfa;
+}
+
+.info-box {
+    background: #8b5cf615;
+    color: #c4b5fd;
+}
+
+.alert-error {
+    background: #ef444415;
+    border-color: #ef444450;
+    color: #fca5a5;
+}
+
 /* Validation rules and reports */
 .validation-actions {
     display: flex;
