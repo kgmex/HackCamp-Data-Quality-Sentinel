@@ -40,6 +40,7 @@
             <?php endif; ?>
 
             <form method="post" action="/register" class="form-stack">
+              <input type="hidden" name="csrf" value="<?= e(\App\Core\Security::csrfToken()) ?>">
 
                 <label for="username">Username</label>
 

@@ -2,8 +2,7 @@
 
         <section class="signature-auth">
 
-            <div class ="signature-auth-content">
-
+            <div class="signature-auth-content">
                 <div class="signature-logo" aria-hidden="true">
                     <svg viewBox="0 0 100 120" fill="none">
                         <path d="M15 5H60L85 30V115H15Z"
@@ -41,6 +40,7 @@
                 <?php endif; ?>
 
                 <form method="post" action="/login" class="form-stack">
+                    <input type="hidden" name="csrf" value="<?= e(\App\Core\Security::csrfToken()) ?>">
 
                     <label for="username">Username</label>
 

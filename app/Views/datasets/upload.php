@@ -35,6 +35,7 @@
                 enctype="multipart/form-data"
                 class="form-stack"
         >
+            <input type="hidden" name="csrf" value="<?= e(\App\Core\Security::csrfToken()) ?>">
             <label for="name">
                 Dataset name
                 <span class="optional">(optional)</span>
@@ -102,7 +103,7 @@
             <li>
                 <strong>File Size</strong>
                 <span>
-                Maximum file size: 10 MB.
+                Maximum file size: 10 MB; up to 50,000 data rows. UTF-8 text only.
             </span>
             </li>
 

@@ -38,6 +38,8 @@ if (is_file($composerAutoload)) {
     });
 }
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
+if (PHP_SAPI !== 'cli') {
+    \App\Core\Security::installErrorHandling();
+    \App\Core\Security::headers();
+    \App\Core\Security::startSession();
 }

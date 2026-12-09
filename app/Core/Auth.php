@@ -22,6 +22,7 @@ final class Auth
     {
         $user = self::user();
         if ($user === null) {
+            Security::audit('authentication_required');
             redirect('/login');
         }
         return $user;
@@ -29,13 +30,25 @@ final class Auth
 
     public static function login(int $userId): void
     {
-        session_regenerate_id(true);
+        $_SESSION = [];
+        if (!session_regenerate_id(true)) {
+            throw new \RuntimeException('Session renewal failed.');
+        }
         $_SESSION['user_id'] = $userId;
+        $_SESSION['last_activity'] = time();
+        Security::csrfToken();
     }
 
     public static function logout(): void
     {
-        unset($_SESSION['user_id']);
-        session_regenerate_id(true);
+        Security::audit('logout');
+        $_SESSION = [];
+        $params = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 3600, 'path' => $params['path'],
+            'domain' => $params['domain'], 'secure' => $params['secure'],
+            'httponly' => $params['httponly'], 'samesite' => $params['samesite'],
+        ]);
+        session_destroy();
     }
 }

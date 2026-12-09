@@ -30,6 +30,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
                 <span class="user-name"><?= e($currentUser['username']) ?></span>
 
                 <form method="post" action="/logout">
+                    <input type="hidden" name="csrf" value="<?= e(\App\Core\Security::csrfToken()) ?>">
                     <button class="btn btn-ghost btn-sm" type="submit">
                         Log out
                     </button>
